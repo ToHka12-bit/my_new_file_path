@@ -5,7 +5,7 @@ app = Flask(__name__)#Создаём сайт
 @app.route("/")#если кто-то попросит адрес, то выполнится нижняя функция
 def hello():
     print("Кто-то зашел на главную страницу!")
-    return render_template("index.html")
+    return render_template("index.html", name="Иван")
 
 
 @app.route("/about")
