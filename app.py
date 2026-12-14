@@ -2,9 +2,10 @@ from flask import Flask, render_template, request# импорт библиоте
 
 app = Flask(__name__)#Создаём сайт
 
-@app.route("/", methods=["GET", "POST"])# если кто-то попросит адрес, то выполнится нижняя функция
+@app.route("/", methods=["GET", "POST"])# разрешаем этой странице принимать два типа запросов
 def hello():
-    print("Кто-то зашел на главную страницу!")
+    if request.method == "POST":
+        print("Кнопка нажата, данные пришли!")
     return render_template("index.html", name="Иван")
 
 
