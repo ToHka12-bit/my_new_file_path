@@ -6,6 +6,8 @@ app = Flask(__name__)#Создаём сайт
 def hello():
     if request.method == "POST":
         print("Кнопка нажата, данные пришли!")
+        url = request.form.get("site_url")
+        print(f"Пользователь ввёл: {url}")
     return render_template("index.html", name="Иван")
 
 
